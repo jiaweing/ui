@@ -82,6 +82,14 @@ export default function RootLayout({
           }}
         />
         <meta name="theme-color" content={META_THEME_COLORS.light} />
+        {/* Page views go to our own Plausible (data.amajor.ai): no cookies, live site only. */}
+        {process.env.NODE_ENV === "production" && (
+          <script
+            data-domain="ui.jiaweing.com"
+            defer
+            src="https://data.amajor.ai/js/script.outbound-links.js"
+          />
+        )}
       </head>
       <body
         data-vaul-drawer-wrapper
